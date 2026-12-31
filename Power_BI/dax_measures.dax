@@ -1,0 +1,37 @@
+// Меры DAX: Gaming_LTV_Cohort_Analytics
+// Моделирование > Создать меру. Каждая мера начинается с имени и знака равенства.
+// Таблицы и связи: Gaming_LTV_Cohort_Analytics.md
+
+// column sessions[day]
+// Моделирование > Создать столбец (в таблице sessions), день после установки:
+//     day = DATEDIFF(RELATED(users[install_date]), sessions[date], DAY)
+
+// Установки и деньги
+Installs = COUNTROWS(users)
+IAP Revenue = SUM(users[iap_revenue])
+Payers = CALCULATE(COUNTROWS(users), users[iap_revenue] > 0)
+Payer Rate = DIVIDE([Payers], [Installs])
+ARPPU = DIVIDE([IAP Revenue], [Payers])
+
+// Реклама и сессии записаны только для игроков с is_tracked = TRUE, поэтому у них свой знаменатель.
+Tracked Users = CALCULATE(COUNTROWS(users), users[is_tracked] = TRUE())
+Ad Revenue Per User = DIVIDE(SUM(users[ad_revenue]), [Tracked Users])
+LTV = DIVIDE([IAP Revenue], [Installs]) + [Ad Revenue Per User]
+
+// Окупаемость
+Ad Spend = SUMX(users, RELATED(channels[cac]))
+CAC = DIVIDE([Ad Spend], [Installs])
+LTV to CAC = DIVIDE([LTV], [CAC])
+
+// Удержание: доля игроков, которые зашли ровно в N-й день. В базе только те, кого наблюдали не меньше N дней.
+D1 Retention = DIVIDE(CALCULATE(DISTINCTCOUNT(sessions[user_id]), sessions[day] = 1), CALCULATE([Tracked Users], users[days_observed] >= 1))
+D7 Retention = DIVIDE(CALCULATE(DISTINCTCOUNT(sessions[user_id]), sessions[day] = 7), CALCULATE([Tracked Users], users[days_observed] >= 7))
+D30 Retention = DIVIDE(CALCULATE(DISTINCTCOUNT(sessions[user_id]), sessions[day] = 30), CALCULATE([Tracked Users], users[days_observed] >= 30))
+
+// Концентрация дохода
+Top 10% Payers Share =
+VAR PayerList = FILTER(users, users[iap_revenue] > 0)
+VAR TopPayers = TOPN(ROUND(COUNTROWS(PayerList) * 0.1, 0), PayerList, users[iap_revenue], DESC, users[user_id], ASC)
+RETURN DIVIDE(SUMX(TopPayers, users[iap_revenue]), [IAP Revenue])
+Purchase Count = COUNTROWS(purchases)
+Purchase Revenue = SUM(purchases[amount_usd])

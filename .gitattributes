@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.hyper binary
+*.twbx binary
+*.ipynb linguist-documentation
+docs/index.html linguist-generated

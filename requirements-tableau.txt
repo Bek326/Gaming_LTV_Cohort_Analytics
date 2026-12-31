@@ -1,0 +1,3 @@
+# Нужно только для scripts/build_tableau.py
+pandas==2.3.3
+tableauhyperapi==0.0.27995

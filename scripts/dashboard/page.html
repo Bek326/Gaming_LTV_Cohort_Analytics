@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idle Empire: удержание, LTV и окупаемость рекламы</title>
+<meta name="description" content="Дашборд мобильной игры: удержание, LTV и CAC по каналам, концентрация платежей, прогноз ухода">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='8' width='4' height='7' rx='1' fill='%23257de0'/><rect x='6' y='4' width='4' height='11' rx='1' fill='%23257de0'/><rect x='11' y='1' width='4' height='14' rx='1' fill='%23f47230'/></svg>">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>Idle Empire: удержание, LTV и окупаемость рекламы</h1><p>Мобильная игра с бесплатной установкой: 60 тысяч установок за 2024–2025 годы, шесть каналов привлечения. Главный вопрос: какая реклама окупается и где мы теряем игроков.</p></div>
+<nav><a class="btn" id="home" hidden>Все проекты</a><a class="btn" id="code" hidden>Код на GitHub</a><button class="btn" id="theme" type="button">Тема</button></nav>
+</header>
+<main>
+<section aria-labelledby="h-main"><h2 id="h-main">Главные выводы</h2><p class="muted">За всё время. Фильтры ниже на выводы не влияют.</p>
+<ul class="insights">
+<!--INSIGHTS-->
+</ul></section>
+<div class="filters"><label>Месяцы установки <select id="f-period"><option value="all">Всё время</option><option value="2025">2025</option><option value="2024">2024</option></select></label><label>Платформа <select id="f-os"><option value="all">iOS и Android</option><option value="iOS">iOS</option><option value="Android">Android</option></select></label></div>
+<div class="kpis" id="kpis" aria-live="polite"></div>
+<div class="grid"><section class="card " id="c-ratio"></section><section class="card " id="c-curve"></section><section class="card wide" id="c-payback"></section><section class="card wide" id="c-heat"></section><section class="card " id="c-whales"></section><section class="card " id="c-items"></section></div>
+<section aria-labelledby="h-model"><h2 id="h-model">Прогноз ухода после первой недели</h2><p class="muted">Модель проверена на игроках, пришедших с июня 2025 года. Фильтры на этот раздел не действуют.</p><div class="grid"><section class="card " id="c-deciles"></section><section class="card " id="c-drivers"></section></div></section>
+</main>
+<footer>
+<p>Данные синтетические: их создаёт <code>scripts/00_generate_data.py</code>.</p><p>Сессии и показы рекламы записаны только для первых 18 000 игроков. Удержание и доход от рекламы посчитаны по ним, установки и покупки по всем. Удержание на день N: доля игроков, активных ровно в этот день, среди тех, кто установил игру хотя бы N дней назад.</p><p>LTV: покупки на одну установку плюс доход от рекламы за всё время наблюдения. CAC: цена одной установки в канале.</p>
+</footer>
+</div>
+<div id="tip" role="status"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+/*CHARTS*/
+</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>
