@@ -4,7 +4,7 @@
 
 A free-to-play mobile game: 60,000 installs over 2024–2025 from six acquisition channels. This project shows which ads pay off, where the game loses players, and who generates the revenue.
 
-**[Open the interactive dashboard](https://Bek326.github.io/Gaming_LTV_Cohort_Analytics/)** (interface in Russian) · [All projects](https://Bek326.github.io/DA_Portfolio/)
+**[Open the interactive dashboard](https://Bek326.github.io/Gaming_LTV_Cohort_Analytics/)** · [All projects](https://Bek326.github.io/DA_Portfolio/)
 
 <a href="https://Bek326.github.io/Gaming_LTV_Cohort_Analytics/">
   <picture>
@@ -30,7 +30,7 @@ A free-to-play mobile game: 60,000 installs over 2024–2025 from six acquisitio
 | [`Python/`](Python) | Data validation, processing, analysis and churn prediction |
 | [`sql/`](sql) | Schema, data loading and analytical queries for PostgreSQL |
 | [`docs/`](docs) | HTML dashboard with filters, tooltips and a dark theme |
-| [`app/`](app) | Streamlit dashboard |
+| [`app/`](app) | Streamlit dashboard (in Russian) |
 | [`Power_BI/`](Power_BI), [`Tableau/`](Tableau) | Files for BI tools |
 | [`scripts/`](scripts) | Data generation, notebook and dashboard builds |
 | [`results/`](results) | Final metrics and model results |
@@ -64,7 +64,7 @@ python scripts/make_gaming_nb.py
 python scripts/build_dashboard.py
 ```
 
-The second command runs the notebooks and updates `data/processed/` and `results/`. The third builds `docs/index.html`.
+The second command runs the notebooks and updates `data/processed/` and `results/`. The third builds the dashboard in English (`docs/index.html`) and Russian (`docs/ru.html`).
 
 ### SQL in PostgreSQL
 

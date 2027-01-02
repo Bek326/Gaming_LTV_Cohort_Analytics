@@ -215,7 +215,7 @@ function startPage(render) {
   if (location.hostname.endsWith('.github.io')) {
     const repo = location.pathname.split('/')[1];
     setAttrs(byId('code'), { href: `https://github.com/${location.hostname.split('.')[0]}/${repo}` }).hidden = false;
-    setAttrs(byId('home'), { href: '/DA_Portfolio/' }).hidden = false;
+    setAttrs(byId('home'), { href: '/DA_Portfolio/ru.html' }).hidden = false;
   }
   document.querySelectorAll('.filters select').forEach((s) => s.addEventListener('change', render));
   render();

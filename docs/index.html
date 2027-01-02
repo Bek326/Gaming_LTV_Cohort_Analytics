@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Idle Empire: удержание, LTV и окупаемость рекламы</title>
-<meta name="description" content="Дашборд мобильной игры: удержание, LTV и CAC по каналам, концентрация платежей, прогноз ухода">
+<title>Idle Empire: retention, LTV and ad payback</title>
+<meta name="description" content="Mobile game dashboard: retention, LTV and CAC by channel, payment concentration, churn prediction">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='8' width='4' height='7' rx='1' fill='%23257de0'/><rect x='6' y='4' width='4' height='11' rx='1' fill='%23257de0'/><rect x='11' y='1' width='4' height='14' rx='1' fill='%23f47230'/></svg>">
 <style>
 :root {
@@ -110,24 +110,24 @@ footer p { max-width: 90ch; margin-bottom: 8px; }
 <body>
 <div class="wrap">
 <header>
-<div><h1>Idle Empire: удержание, LTV и окупаемость рекламы</h1><p>Мобильная игра с бесплатной установкой: 60 тысяч установок за 2024–2025 годы, шесть каналов привлечения. Главный вопрос: какая реклама окупается и где мы теряем игроков.</p></div>
-<nav><a class="btn" id="home" hidden>Все проекты</a><a class="btn" id="code" hidden>Код на GitHub</a><button class="btn" id="theme" type="button">Тема</button></nav>
+<div><h1>Idle Empire: retention, LTV and ad payback</h1><p>A free-to-play mobile game: 60,000 installs over 2024–2025 from six acquisition channels. The main question: which ads pay off, and where do we lose players?</p></div>
+<nav><a class="btn" href="ru.html" lang="ru" hreflang="ru">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</a><a class="btn" id="home" hidden>All projects</a><a class="btn" id="code" hidden>Code on GitHub</a><button class="btn" id="theme" type="button">Theme</button></nav>
 </header>
 <main>
-<section aria-labelledby="h-main"><h2 id="h-main">Главные выводы</h2><p class="muted">За всё время. Фильтры ниже на выводы не влияют.</p>
+<section aria-labelledby="h-main"><h2 id="h-main">Key findings</h2><p class="muted">For the whole period. The filters below do not change the findings.</p>
 <ul class="insights">
-<li><b>Блогеры и Meta окупаются втрое, Apple ASA пока не доказал окупаемость</b><span class="muted">LTV : CAC 3,2 и 3,0 против 1,18 у Apple ASA (95 % интервал 0,93–1,43).</span><span class="do">Что делать: увеличивать бюджет блогеров и Meta, для Apple ASA добиться цены ниже $3.</span></li>
-<li><b>Три четверти игроков не возвращаются на следующий день</b><span class="muted">Удержание: 25 % на 1-й день, 7,6 % на 7-й, 4,1 % на 30-й.</span><span class="do">Что делать: начать с первой сессии и обучения, там самая большая потеря.</span></li>
-<li><b>10 % плательщиков дают 54 % дохода от покупок</b><span class="muted">Платят 4,3 % игроков. Founder Set даёт 52 % дохода при 4 % покупок.</span><span class="do">Что делать: беречь крупных плательщиков, для остальных добавить недорогие наборы.</span></li>
-<li><b>Каналы отличаются ценой установки, а не доходом с игрока</b><span class="muted">Разница дохода на игрока между каналами статистически не доказана (p = 0,45), хотя возвращаются игроки по-разному.</span><span class="do">Что делать: снижать цену установки, а не искать «канал с богатыми игроками».</span></li>
+<li><b>Influencers and Meta return three times their cost; Apple ASA has not yet proven that it pays off</b><span class="muted">LTV:CAC is 3.2 and 3.0, versus 1.18 for Apple ASA (95% interval 0.93–1.43).</span><span class="do">What to do: increase the influencer and Meta budgets, and get the Apple ASA cost per install below $3.</span></li>
+<li><b>Three quarters of players do not return the next day</b><span class="muted">Retention is 25% on day 1, 7.6% on day 7 and 4.1% on day 30.</span><span class="do">What to do: start with the first session and the tutorial, where the loss is greatest.</span></li>
+<li><b>10% of payers generate 54% of purchase revenue</b><span class="muted">4.3% of players pay. Founder Set brings in 52% of revenue from 4% of purchases.</span><span class="do">What to do: look after the biggest payers and add low-priced bundles for the rest.</span></li>
+<li><b>Channels differ in cost per install, not in revenue per player</b><span class="muted">The difference in revenue per player between channels is not statistically significant (p = 0.45), although retention does differ.</span><span class="do">What to do: lower the cost per install instead of looking for a “channel with rich players”.</span></li>
 </ul></section>
-<div class="filters"><label>Месяцы установки <select id="f-period"><option value="all">Всё время</option><option value="2025">2025</option><option value="2024">2024</option></select></label><label>Платформа <select id="f-os"><option value="all">iOS и Android</option><option value="iOS">iOS</option><option value="Android">Android</option></select></label></div>
+<div class="filters"><label>Install months <select id="f-period"><option value="all">All time</option><option value="2025">2025</option><option value="2024">2024</option></select></label><label>Platform <select id="f-os"><option value="all">iOS and Android</option><option value="iOS">iOS</option><option value="Android">Android</option></select></label></div>
 <div class="kpis" id="kpis" aria-live="polite"></div>
 <div class="grid"><section class="card " id="c-ratio"></section><section class="card " id="c-curve"></section><section class="card wide" id="c-payback"></section><section class="card wide" id="c-heat"></section><section class="card " id="c-whales"></section><section class="card " id="c-items"></section></div>
-<section aria-labelledby="h-model"><h2 id="h-model">Прогноз ухода после первой недели</h2><p class="muted">Модель проверена на игроках, пришедших с июня 2025 года. Фильтры на этот раздел не действуют.</p><div class="grid"><section class="card " id="c-deciles"></section><section class="card " id="c-drivers"></section></div></section>
+<section aria-labelledby="h-model"><h2 id="h-model">Churn prediction after the first week</h2><p class="muted">The model was tested on players who installed the game from June 2025. The filters do not affect this section.</p><div class="grid"><section class="card " id="c-deciles"></section><section class="card " id="c-drivers"></section></div></section>
 </main>
 <footer>
-<p>Данные синтетические: их создаёт <code>scripts/00_generate_data.py</code>.</p><p>Сессии и показы рекламы записаны только для первых 18 000 игроков. Удержание и доход от рекламы посчитаны по ним, установки и покупки по всем. Удержание на день N: доля игроков, активных ровно в этот день, среди тех, кто установил игру хотя бы N дней назад.</p><p>LTV: покупки на одну установку плюс доход от рекламы за всё время наблюдения. CAC: цена одной установки в канале.</p>
+<p>The data is synthetic: <code>scripts/00_generate_data.py</code> creates it.</p><p>Sessions and ad impressions are recorded only for the first 18,000 players. Retention and ad revenue are calculated from them; installs and purchases cover everyone. Day N retention is the share of players active on exactly that day among those who installed the game at least N days ago.</p><p>LTV: purchases per install plus ad revenue over the whole observation period. CAC: the cost of one install in the channel.</p>
 </footer>
 </div>
 <div id="tip" role="status"></div>
@@ -143,16 +143,16 @@ const sv = (tag, a, ...kids) => { const n = setAttrs(document.createElementNS(NS
 const byId = (id) => document.getElementById(id);
 
 const NB = '\u00a0';
-const nf = (v, d = 0) => v.toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
+const nf = (v, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
 const fmt = {
   int: (v) => nf(v), dec: (d) => (v) => nf(v, d),
-  pct: (d = 1) => (v) => nf(v * 100, d) + NB + '%',
+  pct: (d = 1) => (v) => nf(v * 100, d) + '%',
   usd: (d = 2) => (v) => '$' + nf(v, d),
-  short: (v) => { const a = Math.abs(v); return a >= 1e6 ? nf(v / 1e6, a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2) + NB + 'млн' : a >= 1e4 ? nf(v / 1e3) + NB + 'тыс.' : nf(v); },
-  rub: (v) => fmt.short(v) + NB + '₽',
-  axis: (v) => { const a = Math.abs(v); return v === 0 ? '0' : a >= 1e6 ? nf(v / 1e6, v % 1e6 ? 1 : 0) + NB + 'млн' : a >= 1e3 ? nf(v / 1e3) + NB + 'тыс.' : nf(v); },
+  short: (v) => { const a = Math.abs(v); return a >= 1e6 ? nf(v / 1e6, a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2) + 'M' : a >= 1e4 ? nf(v / 1e3) + 'K' : nf(v); },
+  rub: (v) => '₽' + fmt.short(v),
+  axis: (v) => { const a = Math.abs(v); return v === 0 ? '0' : a >= 1e6 ? nf(v / 1e6, v % 1e6 ? 1 : 0) + 'M' : a >= 1e3 ? nf(v / 1e3) + 'K' : nf(v); },
 };
-const MONTHS = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const monthName = (m) => MONTHS[+m.slice(5) - 1] + ' ' + m.slice(0, 4);
 
 // ---- tooltip -------------------------------------------------------------
@@ -300,7 +300,7 @@ function heatmap(box, w, { label, rows, cols, cells, max, scale, cellH = 34, col
       svg.append(g);
     });
   });
-  interactive(svg, flat.length, (i, px, py) => { const r = Math.floor(i / cols.length), k = i % cols.length, c = flat[i]; highlight(svg, i); const [ax, ay] = at(svg, left + cw * (k + 0.5), top + cellH * r); tip.show(px ?? ax, py ?? ay, `${rows[r]}, ${cols[k]}`, c ? c.tip : [['Нет данных', '']]); }, () => unhighlight(svg), markPick);
+  interactive(svg, flat.length, (i, px, py) => { const r = Math.floor(i / cols.length), k = i % cols.length, c = flat[i]; highlight(svg, i); const [ax, ay] = at(svg, left + cw * (k + 0.5), top + cellH * r); tip.show(px ?? ax, py ?? ay, `${rows[r]}, ${cols[k]}`, c ? c.tip : [['No data', '']]); }, () => unhighlight(svg), markPick);
   box.append(svg);
   if (scale) box.append(el('div', { class: 'scale', 'aria-hidden': 'true' }, scale(0), el('div', {}, [0, 1, 2, 3, 4, 5, 6].map((i) => el('i', { style: `background:var(--q${i})` }))), scale(peak)));
 }
@@ -322,7 +322,7 @@ function paint(state) {
   const { title, sub, legend = [], note, draw, table } = state.spec; tip.hide();
   state.title.textContent = title; state.sub.textContent = sub || ''; state.note.textContent = note || ''; state.note.hidden = !note;
   state.legend.replaceChildren(...legend.map(([name, color, kind]) => el('span', {}, el('i', { class: kind || null, style: kind === 'line' || kind === 'line dash' ? `border-color:${color}` : `background:${color}` }), name))); state.legend.hidden = !legend.length || state.table;
-  state.button.hidden = !table; state.button.textContent = state.table ? 'График' : 'Таблица'; state.button.setAttribute('aria-label', `${title}: показать ${state.table ? 'график' : 'таблицу'}`);
+  state.button.hidden = !table; state.button.textContent = state.table ? 'Chart' : 'Table'; state.button.setAttribute('aria-label', `${title}: show ${state.table ? 'chart' : 'table'}`);
   state.width = Math.floor(state.plot.clientWidth) || state.width; state.plot.replaceChildren();
   if (state.table) { const t = table(); state.plot.append(el('div', { class: 'table', tabindex: '0' }, el('table', {}, el('thead', {}, el('tr', {}, t.head.map((h) => el('th', { scope: 'col' }, h)))), el('tbody', {}, t.rows.map((r) => el('tr', {}, r.map((c) => el('td', {}, c == null ? '–' : c)))))))); }
   else if (state.width) draw(state.plot, state.width);
@@ -333,7 +333,7 @@ function kpis(items, since) {
     const d = el('div', { class: 'delta' });
     if (k.before != null) {
       const diff = k.points ? (k.now - k.before) * 100 : (k.now / k.before - 1) * 100, tone = Math.abs(diff) < 0.05 || k.goodUp == null ? '' : (diff > 0) === k.goodUp ? 'up' : 'down';
-      d.append(el('i', { class: tone }, `${diff > 0 ? '▲' : diff < 0 ? '▼' : ''} ${nf(Math.abs(diff), k.digits ?? 1)}${NB}${k.points ? 'п.п.' : '%'}`), ` к ${since}`);
+      d.append(el('i', { class: tone }, `${diff > 0 ? '▲' : diff < 0 ? '▼' : ''} ${nf(Math.abs(diff), k.digits ?? 1)}${k.points ? NB + 'pp' : '%'}`), ` vs ${since}`);
     } else d.textContent = k.hint || '';
     return el('div', { class: 'kpi' }, el('div', { class: 'label' }, k.label), el('div', { class: 'value' }, k.value), d);
   }));
@@ -342,7 +342,7 @@ function kpis(items, since) {
 // ---- page -----------------------------------------------------------------
 function startPage(render) {
   const root = document.documentElement, dark = () => (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark', button = byId('theme');
-  const name = () => { button.textContent = dark() ? 'Светлая тема' : 'Тёмная тема'; };
+  const name = () => { button.textContent = dark() ? 'Light theme' : 'Dark theme'; };
   try { const saved = localStorage.getItem('theme'); if (saved) root.dataset.theme = saved; } catch { /* storage may be blocked */ }
   button.addEventListener('click', () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch { /* storage may be blocked */ } name(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', name); name();
@@ -360,58 +360,58 @@ function startPage(render) {
 <script>
 'use strict';
 const D = JSON.parse(byId('data').textContent);
-const CH = { Organic: 'Органика', UGC: 'Блогеры (UGC)' }, name = (c) => CH[c] || c, DAYS = [1, 3, 7, 14, 30, 60, 90];
+const CH = { Organic: 'Organic', UGC: 'Influencers (UGC)' }, name = (c) => CH[c] || c, DAYS = [1, 3, 7, 14, 30, 60, 90];
 const BLUE = 'var(--c1)', ORANGE = 'var(--c2)', p0 = fmt.pct(0), p1 = fmt.pct(1), x2 = fmt.dec(2), usd = fmt.usd(2);
 
 function render() {
   const v = D.views[`${byId('f-period').value}|${byId('f-os').value}`], k = v.kpi, paid = v.economics.filter((x) => x.cac > 0);
   kpis([
-    { label: 'Установки', value: fmt.int(k.installs), hint: 'за выбранные месяцы' },
-    { label: 'Удержание, день 1', value: p1(k.d1), hint: `через неделю ${p1(k.d7)}, через месяц ${p1(k.d30)}` },
-    { label: 'LTV', value: usd(k.ltv), hint: 'доход на одну установку' },
-    { label: 'LTV : CAC', value: x2(k.ltv_cac), hint: 'с учётом бесплатной органики' },
-    { label: 'Платящих игроков', value: p1(k.payer_rate), hint: `в среднем ${usd(k.arppu)} на каждого` },
-    { label: 'Доход от покупок', value: '$' + fmt.short(k.revenue), hint: 'за всё время наблюдения' },
+    { label: 'Installs', value: fmt.int(k.installs), hint: 'in the selected months' },
+    { label: 'Day 1 retention', value: p1(k.d1), hint: `day 7: ${p1(k.d7)}, day 30: ${p1(k.d30)}` },
+    { label: 'LTV', value: usd(k.ltv), hint: 'revenue per install' },
+    { label: 'LTV:CAC', value: x2(k.ltv_cac), hint: 'including free organic installs' },
+    { label: 'Paying players', value: p1(k.payer_rate), hint: `${usd(k.arppu)} each on average` },
+    { label: 'Purchase revenue', value: '$' + fmt.short(k.revenue), hint: 'over the whole observation period' },
   ]);
 
   const sure = paid.filter((x) => x.low > 1), unsure = paid.filter((x) => x.low <= 1);
-  card('c-ratio', { title: 'Какая реклама окупается', sub: 'LTV : CAC по каналам. Тонкая линия: 95 % интервал', note: (unsure.length ? `Окупаемость не доказана: ${unsure.map((x) => name(x.channel)).join(', ')}. Интервал включает 1.` : 'Все платные каналы окупаются даже по нижней границе интервала.') + ' Органика бесплатна, поэтому её здесь нет.',
-    draw: (el_, w) => barChart(el_, w, { label: 'LTV к CAC по каналам', format: x2, bar: 24, refs: [{ value: 1, label: 'окупаемость' }], rows: paid.map((x) => ({ label: name(x.channel), values: [x.ratio], lo: x.low, hi: x.high,
-      tip: [['LTV : CAC', x2(x.ratio)], ['95 % интервал', `${x2(x.low)}–${x2(x.high)}`], ['LTV', usd(x.ltv)], ['CAC', usd(x.cac)], ['Установок', fmt.int(x.installs)]] })) }),
-    table: () => ({ head: ['Канал', 'Установок', 'LTV', 'CAC', 'LTV : CAC', '95 % интервал', 'Платящих'], rows: v.economics.map((x) => [name(x.channel), fmt.int(x.installs), usd(x.ltv), usd(x.cac), x.ratio == null ? '–' : x2(x.ratio), x.ratio == null ? '–' : `${x2(x.low)}–${x2(x.high)}`, p1(x.payer_rate)]) }) });
-  card('c-curve', { title: 'Сколько игроков остаётся', sub: 'Доля активных на N-й день после установки', note: `Большая часть потерь приходится на первые сутки: на следующий день возвращаются ${p0(k.d1)} игроков. Небольшие всплески позже заложены в синтетических данных.`,
-    draw: (el_, w) => lineChart(el_, w, { label: 'Кривая удержания', labels: v.curve.slice(1).map((_, i) => i + 1), xTicks: [1, 7, 14, 30, 45, 60, 75, 90], xLong: (d) => `День ${d}`, y: p1, axis: p0, height: 262, series: [{ name: 'Активны', color: BLUE, values: v.curve.slice(1) }] }),
-    table: () => ({ head: ['День', 'Активны'], rows: DAYS.map((d) => [d, p1(v.curve[d])]) }) });
+  card('c-ratio', { title: 'Which ads pay off', sub: 'LTV:CAC by channel. Thin line: 95% interval', note: (unsure.length ? `Not proven to pay off: ${unsure.map((x) => name(x.channel)).join(', ')}. The interval includes 1.` : 'All paid channels pay off even at the lower bound of the interval.') + ' Organic installs are free, so they are not shown here.',
+    draw: (el_, w) => barChart(el_, w, { label: 'LTV to CAC by channel', format: x2, bar: 24, refs: [{ value: 1, label: 'break-even' }], rows: paid.map((x) => ({ label: name(x.channel), values: [x.ratio], lo: x.low, hi: x.high,
+      tip: [['LTV:CAC', x2(x.ratio)], ['95% interval', `${x2(x.low)}–${x2(x.high)}`], ['LTV', usd(x.ltv)], ['CAC', usd(x.cac)], ['Installs', fmt.int(x.installs)]] })) }),
+    table: () => ({ head: ['Channel', 'Installs', 'LTV', 'CAC', 'LTV:CAC', '95% interval', 'Payers'], rows: v.economics.map((x) => [name(x.channel), fmt.int(x.installs), usd(x.ltv), usd(x.cac), x.ratio == null ? '–' : x2(x.ratio), x.ratio == null ? '–' : `${x2(x.low)}–${x2(x.high)}`, p1(x.payer_rate)]) }) });
+  card('c-curve', { title: 'How many players stay', sub: 'Share of players active on day N after install', note: `Most players are lost in the first 24 hours: ${p0(k.d1)} return the next day. The small spikes later on come from the synthetic data.`,
+    draw: (el_, w) => lineChart(el_, w, { label: 'Retention curve', labels: v.curve.slice(1).map((_, i) => i + 1), xTicks: [1, 7, 14, 30, 45, 60, 75, 90], xLong: (d) => `Day ${d}`, y: p1, axis: p0, height: 262, series: [{ name: 'Active', color: BLUE, values: v.curve.slice(1) }] }),
+    table: () => ({ head: ['Day', 'Active'], rows: DAYS.map((d) => [d, p1(v.curve[d])]) }) });
 
   const top = Math.max(...paid.flatMap((x) => [v.cumulative[x.channel][90], x.cac]));
-  card('c-payback', { title: 'Через сколько дней возвращаются деньги за рекламу', sub: 'Покупки на одну установку нарастающим итогом, $. Игроки, которых мы наблюдали хотя бы 90 дней', legend: [['Покупки на установку', BLUE, 'line'], ['CAC, цена установки', 'var(--ink-2)', 'line dash']],
-    draw: (el_, w) => { const grid = el('div', { class: 'multiples' }); el_.append(grid); paid.forEach((x) => { const box = el('div'), day = v.payback[x.channel]; grid.append(el('div', {}, el('h4', {}, name(x.channel)), el('p', {}, day == null ? 'Не окупился за 90 дней' : `Окупился на ${day}-й день`), box));
-      lineChart(box, box.clientWidth, { label: `Окупаемость: ${name(x.channel)}`, labels: [...Array(91).keys()], xTicks: [0, 30, 60, 90], xLong: (d) => `День ${d}`, y: usd, axis: (a) => '$' + nf(a, a % 1 ? 1 : 0), height: 170, max: top, tickCount: 3, refs: [{ value: x.cac }], series: [{ name: 'Покупки на установку', color: BLUE, values: v.cumulative[x.channel] }] }); }); },
-    table: () => ({ head: ['Канал', 'CAC', 'День 7', 'День 30', 'День 90', 'Окупился'], rows: paid.map((x) => { const c = v.cumulative[x.channel], d = v.payback[x.channel]; return [name(x.channel), usd(x.cac), usd(c[7]), usd(c[30]), usd(c[90]), d == null ? 'нет' : `день ${d}`]; }) }) });
+  card('c-payback', { title: 'How many days it takes to recover ad spend', sub: 'Cumulative purchases per install, $. Players observed for at least 90 days', legend: [['Purchases per install', BLUE, 'line'], ['CAC, cost per install', 'var(--ink-2)', 'line dash']],
+    draw: (el_, w) => { const grid = el('div', { class: 'multiples' }); el_.append(grid); paid.forEach((x) => { const box = el('div'), day = v.payback[x.channel]; grid.append(el('div', {}, el('h4', {}, name(x.channel)), el('p', {}, day == null ? 'Not paid back in 90 days' : `Paid back on day ${day}`), box));
+      lineChart(box, box.clientWidth, { label: `Payback: ${name(x.channel)}`, labels: [...Array(91).keys()], xTicks: [0, 30, 60, 90], xLong: (d) => `Day ${d}`, y: usd, axis: (a) => '$' + nf(a, a % 1 ? 1 : 0), height: 170, max: top, tickCount: 3, refs: [{ value: x.cac }], series: [{ name: 'Purchases per install', color: BLUE, values: v.cumulative[x.channel] }] }); }); },
+    table: () => ({ head: ['Channel', 'CAC', 'Day 7', 'Day 30', 'Day 90', 'Paid back'], rows: paid.map((x) => { const c = v.cumulative[x.channel], d = v.payback[x.channel]; return [name(x.channel), usd(x.cac), usd(c[7]), usd(c[30]), usd(c[90]), d == null ? 'no' : `day ${d}`]; }) }) });
   const chans = [...new Set(v.heat.map((x) => x.channel))].sort((a, c) => v.heat.find((x) => x.channel === c && x.day === 1).rate - v.heat.find((x) => x.channel === a && x.day === 1).rate), first = v.heat.find((x) => x.channel === chans[0] && x.day === 1), lastC = v.heat.find((x) => x.channel === chans[chans.length - 1] && x.day === 1);
-  card('c-heat', { title: 'Удержание по каналам', sub: 'Доля активных на N-й день', note: `Лучший канал по первому дню: ${name(chans[0])}, ${p1(first.rate)}. Худший: ${name(chans[chans.length - 1])}, ${p1(lastC.rate)}.`,
-    draw: (el_, w) => heatmap(el_, w, { label: 'Удержание по каналам и дням', rows: chans.map(name), cols: DAYS.map((d) => (w > 560 ? `День ${d}` : `D${d}`)), cellH: 36, scale: p0, cells: chans.map((c) => DAYS.map((d) => { const x = v.heat.find((h) => h.channel === c && h.day === d); return x.users ? { value: x.rate, text: p1(x.rate), tip: [['Активны', p1(x.rate)], ['Игроков в расчёте', fmt.int(x.users)]] } : null; })) }),
-    table: () => ({ head: ['Канал', ...DAYS.map((d) => `День ${d}`)], rows: chans.map((c) => [name(c), ...DAYS.map((d) => p1(v.heat.find((h) => h.channel === c && h.day === d).rate))]) }) });
+  card('c-heat', { title: 'Retention by channel', sub: 'Share of players active on day N', note: `Best channel on day 1: ${name(chans[0])}, ${p1(first.rate)}. Worst: ${name(chans[chans.length - 1])}, ${p1(lastC.rate)}.`,
+    draw: (el_, w) => heatmap(el_, w, { label: 'Retention by channel and day', rows: chans.map(name), cols: DAYS.map((d) => (w > 560 ? `Day ${d}` : `D${d}`)), cellH: 36, scale: p0, cells: chans.map((c) => DAYS.map((d) => { const x = v.heat.find((h) => h.channel === c && h.day === d); return x.users ? { value: x.rate, text: p1(x.rate), tip: [['Active', p1(x.rate)], ['Players counted', fmt.int(x.users)]] } : null; })) }),
+    table: () => ({ head: ['Channel', ...DAYS.map((d) => `Day ${d}`)], rows: chans.map((c) => [name(c), ...DAYS.map((d) => p1(v.heat.find((h) => h.channel === c && h.day === d).rate))]) }) });
 
   const s = v.concentration.share;
-  card('c-whales', { title: 'Доход держится на небольшой группе', sub: 'Доля покупок, которую дают самые крупные плательщики', note: `10${NB}% плательщиков дают ${p0(s[9])} дохода от покупок, 1${NB}% дают ${p0(s[0])}. Всего платили ${fmt.int(v.concentration.payers)} игроков.`,
-    draw: (el_, w) => lineChart(el_, w, { label: 'Концентрация покупок', labels: s.map((_, i) => i + 1), height: 350, xTicks: [1, 10, 25, 50, 75, 100], xShort: (x) => `${x}${NB}%`, xLong: (x) => `Топ ${x}${NB}% плательщиков`, y: p0, max: 1, series: [{ name: 'Доля дохода', color: BLUE, values: s }] }),
-    table: () => ({ head: ['Топ плательщиков', 'Доля дохода'], rows: [1, 5, 10, 20, 50, 100].map((x) => [`${x} %`, p1(s[x - 1])]) }) });
+  card('c-whales', { title: 'Revenue depends on a small group', sub: 'Share of purchase revenue from the biggest payers', note: `The top 10% of payers generate ${p0(s[9])} of purchase revenue, and the top 1% generate ${p0(s[0])}. Players who paid: ${fmt.int(v.concentration.payers)}.`,
+    draw: (el_, w) => lineChart(el_, w, { label: 'Purchase concentration', labels: s.map((_, i) => i + 1), height: 350, xTicks: [1, 10, 25, 50, 75, 100], xShort: (x) => `${x}%`, xLong: (x) => `Top ${x}% of payers`, y: p0, max: 1, series: [{ name: 'Share of revenue', color: BLUE, values: s }] }),
+    table: () => ({ head: ['Top payers', 'Share of revenue'], rows: [1, 5, 10, 20, 50, 100].map((x) => [`${x}%`, p1(s[x - 1])]) }) });
   const lead = v.items[0];
-  card('c-items', { title: 'Что покупают', sub: 'Доля товара в доходе и в числе покупок', legend: [['Доход', BLUE], ['Число покупок', ORANGE]], note: `${lead.item} покупают редко (${p0(lead.purchase_share)} покупок), но он даёт ${p0(lead.revenue_share)} дохода.`,
-    draw: (el_, w) => barChart(el_, w, { label: 'Товары в доходе и покупках', colors: [BLUE, ORANGE], format: p0, rows: v.items.map((x) => ({ label: x.item, values: [x.revenue_share, x.purchase_share], tip: [['Доля дохода', p1(x.revenue_share), BLUE], ['Доля покупок', p1(x.purchase_share), ORANGE], ['Средняя покупка', usd(x.avg)]] })) }),
-    table: () => ({ head: ['Товар', 'Доля дохода', 'Доля покупок', 'Средняя покупка'], rows: v.items.map((x) => [x.item, p1(x.revenue_share), p1(x.purchase_share), usd(x.avg)]) }) });
+  card('c-items', { title: 'What players buy', sub: 'Item share of revenue and of purchases', legend: [['Revenue', BLUE], ['Purchases', ORANGE]], note: `${lead.item} makes up only ${p0(lead.purchase_share)} of purchases but brings in ${p0(lead.revenue_share)} of revenue.`,
+    draw: (el_, w) => barChart(el_, w, { label: 'Items by revenue and purchases', colors: [BLUE, ORANGE], format: p0, rows: v.items.map((x) => ({ label: x.item, values: [x.revenue_share, x.purchase_share], tip: [['Share of revenue', p1(x.revenue_share), BLUE], ['Share of purchases', p1(x.purchase_share), ORANGE], ['Average purchase', usd(x.avg)]] })) }),
+    table: () => ({ head: ['Item', 'Share of revenue', 'Share of purchases', 'Average purchase'], rows: v.items.map((x) => [x.item, p1(x.revenue_share), p1(x.purchase_share), usd(x.avg)]) }) });
 }
 
 function renderModel() {
   const c = D.results.churn_model, d = D.deciles;
-  card('c-deciles', { title: 'Модель отличает группы, но не отдельных игроков', sub: 'Доля не вернувшихся на 8–30-й день по группам риска', note: `ROC AUC ${x2(c.roc_auc)}, а правило «меньше активных дней, выше риск» даёт ${x2(c.auc_rule)}. Первая неделя почти не предсказывает возвращение, поэтому модель годится только для очерёдности рассылок.`,
-    draw: (el_, w) => columnChart(el_, w, { label: 'Фактический уход по группам риска', labels: d.map((x) => x.decile), xLong: (x) => `Группа риска ${x} из 10`, y: p0, values: true, extra: (i) => [['Прогноз', p0(d[i].predicted)], ['Игроков', fmt.int(d[i].users)]], series: [{ name: 'Не вернулись', color: BLUE, values: d.map((x) => x.actual) }] }),
-    table: () => ({ head: ['Группа риска', 'Игроков', 'Не вернулись', 'Прогноз'], rows: d.map((x) => [x.decile, fmt.int(x.users), p1(x.actual), p1(x.predicted)]) }) });
-  const F = { active_days: 'Активные дни в первую неделю', 'channel_TikTok Ads': 'Пришёл из TikTok Ads', channel_Organic: 'Пришёл сам', channel_UGC: 'Пришёл от блогера', spend: 'Траты в первую неделю', rewarded_videos: 'Просмотры рекламы за награду', 'channel_Apple ASA': 'Пришёл из Apple ASA', country_BR: 'Бразилия' };
-  card('c-drivers', { title: 'Что связано с уходом', sub: 'Вес признака в логистической регрессии', legend: [['Повышает риск', ORANGE], ['Снижает риск', BLUE]], note: 'Самый сильный признак: сколько дней из первой недели игрок заходил в игру.',
-    draw: (el_, w) => barChart(el_, w, { label: 'Факторы ухода', signed: true, colors: [BLUE, ORANGE], format: x2, bar: 18, rows: D.drivers.map((x) => ({ label: F[x.feature] || x.feature, values: [x.weight] })), names: ['Вес'] }),
-    table: () => ({ head: ['Признак', 'Вес'], rows: D.drivers.map((x) => [F[x.feature] || x.feature, nf(x.weight, 3)]) }) });
+  card('c-deciles', { title: 'The model separates groups, not individual players', sub: 'Share of players who did not return on days 8–30, by risk group', note: `ROC AUC is ${x2(c.roc_auc)}; the rule “fewer active days, higher risk” gives ${x2(c.auc_rule)}. The first week says little about who will return, so the model is only good for prioritizing messages.`,
+    draw: (el_, w) => columnChart(el_, w, { label: 'Actual churn by risk group', labels: d.map((x) => x.decile), xLong: (x) => `Risk group ${x} of 10`, y: p0, values: true, extra: (i) => [['Predicted', p0(d[i].predicted)], ['Players', fmt.int(d[i].users)]], series: [{ name: 'Did not return', color: BLUE, values: d.map((x) => x.actual) }] }),
+    table: () => ({ head: ['Risk group', 'Players', 'Did not return', 'Predicted'], rows: d.map((x) => [x.decile, fmt.int(x.users), p1(x.actual), p1(x.predicted)]) }) });
+  const F = { active_days: 'Active days in the first week', 'channel_TikTok Ads': 'Came from TikTok Ads', channel_Organic: 'Organic install', channel_UGC: 'Came from an influencer', spend: 'Spending in the first week', rewarded_videos: 'Rewarded ad views', 'channel_Apple ASA': 'Came from Apple ASA', country_BR: 'Brazil' };
+  card('c-drivers', { title: 'What is linked to churn', sub: 'Feature weight in the logistic regression', legend: [['Raises risk', ORANGE], ['Lowers risk', BLUE]], note: 'The strongest feature is the number of days the player opened the game in the first week.',
+    draw: (el_, w) => barChart(el_, w, { label: 'Churn factors', signed: true, colors: [BLUE, ORANGE], format: x2, bar: 18, rows: D.drivers.map((x) => ({ label: F[x.feature] || x.feature, values: [x.weight] })), names: ['Weight'] }),
+    table: () => ({ head: ['Feature', 'Weight'], rows: D.drivers.map((x) => [F[x.feature] || x.feature, nf(x.weight, 3)]) }) });
 }
 startPage(render); renderModel();
 

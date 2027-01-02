@@ -4,12 +4,12 @@
 
 Мобильная игра с бесплатной установкой: 60 тысяч установок за 2024–2025 годы, шесть каналов привлечения. Проект отвечает, какая реклама окупается, где игра теряет игроков и на ком держится доход.
 
-**[Открыть интерактивный дашборд](https://Bek326.github.io/Gaming_LTV_Cohort_Analytics/)** · [Все проекты](https://Bek326.github.io/DA_Portfolio/)
+**[Открыть интерактивный дашборд](https://Bek326.github.io/Gaming_LTV_Cohort_Analytics/ru.html)** · [Все проекты](https://Bek326.github.io/DA_Portfolio/ru.html)
 
-<a href="https://Bek326.github.io/Gaming_LTV_Cohort_Analytics/">
+<a href="https://Bek326.github.io/Gaming_LTV_Cohort_Analytics/ru.html">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/dashboard_dark.png">
-    <img src="images/dashboard.png" alt="Дашборд: выводы, показатели, LTV к CAC по каналам, кривая удержания, срок окупаемости" width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="images/dashboard_ru_dark.png">
+    <img src="images/dashboard_ru.png" alt="Дашборд: выводы, показатели, LTV к CAC по каналам, кривая удержания, срок окупаемости" width="900">
   </picture>
 </a>
 
@@ -54,7 +54,7 @@ pip install -r requirements.txt
 python -m streamlit run app/streamlit_dashboard.py
 ```
 
-HTML-дашборд работает без установки: откройте `docs/index.html` в браузере.
+HTML-дашборд работает без установки: откройте `docs/ru.html` в браузере.
 
 Чтобы пересчитать всё с нуля:
 
@@ -64,7 +64,7 @@ python scripts/make_gaming_nb.py
 python scripts/build_dashboard.py
 ```
 
-Вторая команда выполняет ноутбуки и обновляет `data/processed/` и `results/`, третья собирает `docs/index.html`.
+Вторая команда выполняет ноутбуки и обновляет `data/processed/` и `results/`, третья собирает дашборд на английском (`docs/index.html`) и на русском (`docs/ru.html`).
 
 ### SQL в PostgreSQL
 
