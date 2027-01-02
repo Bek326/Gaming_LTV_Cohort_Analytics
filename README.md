@@ -1,60 +1,62 @@
-# Idle Empire: удержание, LTV и окупаемость рекламы
+# Idle Empire: retention, LTV and ad payback
 
-Мобильная игра с бесплатной установкой: 60 тысяч установок за 2024–2025 годы, шесть каналов привлечения. Проект отвечает, какая реклама окупается, где игра теряет игроков и на ком держится доход.
+[Русская версия](README.ru.md)
 
-**[Открыть интерактивный дашборд](https://Bek326.github.io/Gaming_LTV_Cohort_Analytics/)** · [Все проекты](https://Bek326.github.io/DA_Portfolio/)
+A free-to-play mobile game: 60,000 installs over 2024–2025 from six acquisition channels. This project shows which ads pay off, where the game loses players, and who generates the revenue.
+
+**[Open the interactive dashboard](https://Bek326.github.io/Gaming_LTV_Cohort_Analytics/)** (interface in Russian) · [All projects](https://Bek326.github.io/DA_Portfolio/)
 
 <a href="https://Bek326.github.io/Gaming_LTV_Cohort_Analytics/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/dashboard_dark.png">
-    <img src="images/dashboard.png" alt="Дашборд: выводы, показатели, LTV к CAC по каналам, кривая удержания, срок окупаемости" width="900">
+    <img src="images/dashboard.png" alt="Dashboard: findings, metrics, LTV to CAC by channel, retention curve, payback period" width="900">
   </picture>
 </a>
 
-## Главные выводы
+## Key findings
 
-| Вывод | Цифры | Что делать |
+| Finding | Numbers | What to do |
 |---|---|---|
-| Блогеры и Meta окупаются втрое, Apple ASA пока не доказал окупаемость | LTV : CAC 3,2 и 3,0 против 1,18 (95 % интервал 0,93–1,43) | Увеличить бюджет блогеров и Meta, для Apple ASA добиться цены установки ниже $3 |
-| Реклама возвращается быстро | Блогеры за 5 дней, Meta за 6, Google UA за 11, TikTok за 13, Apple ASA за 23 | Решать о бюджете через месяц после запуска |
-| Три четверти игроков не возвращаются на следующий день | Удержание 25,2 % на 1-й день, 7,6 % на 7-й, 4,1 % на 30-й | Начать с первой сессии и обучения |
-| Доход держится на небольшой группе | Платят 4,3 % игроков; 10 % плательщиков дают 54 % покупок; Founder Set даёт 52 % дохода при 4 % покупок | Беречь крупных плательщиков, остальным предложить недорогие наборы |
-| Каналы отличаются ценой установки, а не доходом с игрока | Разница дохода по каналам не доказана (p = 0,45) | Снижать цену установки, а не искать «канал с богатыми игроками» |
+| Influencers and Meta return three times their cost; Apple ASA has not yet proven that it pays off | LTV:CAC of 3.2 and 3.0 versus 1.18 (95% interval 0.93–1.43) | Increase the influencer and Meta budgets; get the Apple ASA cost per install below $3 |
+| Ad spend pays back quickly | Influencers in 5 days, Meta in 6, Google UA in 11, TikTok in 13, Apple ASA in 23 | Decide on the budget a month after launch |
+| Three quarters of players do not return the next day | Retention of 25.2% on day 1, 7.6% on day 7, 4.1% on day 30 | Start with the first session and the tutorial |
+| Revenue depends on a small group | 4.3% of players pay; 10% of payers generate 54% of purchase revenue; the Founder Set brings in 52% of revenue from 4% of purchases | Look after the biggest payers and offer low-priced bundles to the rest |
+| Channels differ in cost per install, not in revenue per player | The difference in revenue between channels is not statistically significant (p = 0.45) | Lower the cost per install instead of looking for a "channel with rich players" |
 
-## Что внутри
+## What's inside
 
-| Папка | Содержимое |
+| Folder | Contents |
 |---|---|
-| [`Python/`](Python) | Проверка данных, обработка, анализ и прогноз ухода |
-| [`sql/`](sql) | Схема, загрузка и аналитические запросы для PostgreSQL |
-| [`docs/`](docs) | HTML-дашборд с фильтрами, подсказками и тёмной темой |
-| [`app/`](app) | Дашборд на Streamlit |
-| [`Power_BI/`](Power_BI), [`Tableau/`](Tableau) | Файлы для BI-систем |
-| [`scripts/`](scripts) | Генерация данных, сборка ноутбуков и дашбордов |
-| [`results/`](results) | Итоговые метрики и результаты моделей |
+| [`Python/`](Python) | Data validation, processing, analysis and churn prediction |
+| [`sql/`](sql) | Schema, data loading and analytical queries for PostgreSQL |
+| [`docs/`](docs) | HTML dashboard with filters, tooltips and a dark theme |
+| [`app/`](app) | Streamlit dashboard |
+| [`Power_BI/`](Power_BI), [`Tableau/`](Tableau) | Files for BI tools |
+| [`scripts/`](scripts) | Data generation, notebook and dashboard builds |
+| [`results/`](results) | Final metrics and model results |
 
-Данные синтетические: их создаёт [`scripts/00_generate_data.py`](scripts/00_generate_data.py) с фиксированным `seed=42`, повторный запуск даёт те же файлы. Числа показывают метод анализа, а не результаты реальной компании.
+The data is synthetic. [`scripts/00_generate_data.py`](scripts/00_generate_data.py) creates it with a fixed `seed=42`, so running it again gives the same files. The numbers demonstrate the method of analysis, not the results of a real company.
 
-| Файл | Строк | Что в нём |
+| File | Rows | Contents |
 |---|---:|---|
-| `data/users.csv` | 60 000 | Установки: дата, канал, страна, платформа, класс устройства |
-| `data/sessions.csv` | 66 328 | Активные дни первых 18 000 игроков |
-| `data/iap_purchases.csv` | 7 844 | Покупки в игре |
-| `data/ads_events.csv` | 66 206 | Показы рекламы и просмотры за награду |
-| `data/cac.csv` | 6 | Цена установки по каналам |
+| `data/users.csv` | 60,000 | Installs: date, channel, country, platform, device class |
+| `data/sessions.csv` | 66,328 | Active days of the first 18,000 players |
+| `data/iap_purchases.csv` | 7,844 | In-app purchases |
+| `data/ads_events.csv` | 66,206 | Ad impressions and rewarded views |
+| `data/cac.csv` | 6 | Cost per install by channel |
 
-## Как запустить
+## How to run
 
-Проверено на Python 3.10. Команды выполняются из корня проекта.
+Tested on Python 3.10. Run the commands from the project root.
 
 ```powershell
 pip install -r requirements.txt
 python -m streamlit run app/streamlit_dashboard.py
 ```
 
-HTML-дашборд работает без установки: откройте `docs/index.html` в браузере.
+The HTML dashboard needs no installation: open `docs/index.html` in a browser.
 
-Чтобы пересчитать всё с нуля:
+To rebuild everything from scratch:
 
 ```powershell
 python scripts/00_generate_data.py
@@ -62,37 +64,37 @@ python scripts/make_gaming_nb.py
 python scripts/build_dashboard.py
 ```
 
-Вторая команда выполняет ноутбуки и обновляет `data/processed/` и `results/`, третья собирает `docs/index.html`.
+The second command runs the notebooks and updates `data/processed/` and `results/`. The third builds `docs/index.html`.
 
-### SQL в PostgreSQL
+### SQL in PostgreSQL
 
 ```powershell
 createdb -U postgres gaming
 psql -U postgres -d gaming -f sql/01_create_tables.sql -f sql/02_load_data.sql -f sql/03_analysis_queries.sql
 ```
 
-Первый файл заново создаёт схемы проекта, второй загружает CSV и работает только через `psql`. Запросы из третьего файла можно выполнять по одному в pgAdmin или DBeaver.
+The first file recreates the project schemas. The second loads the CSV files and works only through `psql`. You can run the queries in the third file one at a time in pgAdmin or DBeaver.
 
-Восемь запросов: удержание по каналам, LTV против CAC, день окупаемости, концентрация дохода, месячные когорты, доля плательщиков, класс устройства, продажи товаров.
+Eight queries: retention by channel, LTV versus CAC, payback day, revenue concentration, monthly cohorts, share of payers, device class, and product sales.
 
-### Power BI и Tableau
+### Power BI and Tableau
 
-- [`Power_BI/HOWTO.md`](Power_BI/HOWTO.md): готовые запросы Power Query, меры DAX, связи и контрольные числа для проверки.
-- [`Tableau/Gaming_LTV_Cohort_Analytics.twbx`](Tableau/Gaming_LTV_Cohort_Analytics.twbx): книга с дашбордом и данными внутри, открывается в бесплатном Tableau Public.
+- [`Power_BI/HOWTO.md`](Power_BI/HOWTO.md): ready-made Power Query queries, DAX measures, relationships and control totals for checking (in Russian).
+- [`Tableau/Gaming_LTV_Cohort_Analytics.twbx`](Tableau/Gaming_LTV_Cohort_Analytics.twbx): a workbook with the dashboard and its data, which opens in the free Tableau Public.
 
-## Метод
+## Method
 
-- **Удержание на N-й день** это доля игроков, которые зашли ровно в N-й день после установки. В расчёт входят только те, кого наблюдали не меньше N дней.
-- **LTV** это доход от покупок на установку плюс доход от рекламы. Сессии и показы рекламы записаны для первых 18 тысяч игроков, поэтому у рекламы свой знаменатель.
-- **Интервалы для LTV : CAC** посчитаны бутстрепом: у дохода длинный хвост, и одно среднее вводит в заблуждение.
-- **Прогноз ухода** использует только первую неделю и предсказывает, вернётся ли игрок на 8–30-й день. ROC AUC 0,60, почти как у простого правила «меньше активных дней, выше риск» (0,59).
+- **Day N retention** is the share of players who opened the game exactly N days after installing it. Only players observed for at least N days are counted.
+- **LTV** is purchase revenue per install plus ad revenue. Sessions and ad impressions are recorded for the first 18,000 players, so ad revenue has its own denominator.
+- **Intervals for LTV:CAC** are bootstrapped: revenue has a long tail, and the average alone is misleading.
+- **Churn prediction** uses only the first week and predicts whether a player will return on days 8–30. ROC AUC is 0.60, almost the same as the simple rule "fewer active days, higher risk" (0.59).
 
-## Ограничения
+## Limitations
 
-- Модель ухода слабая. Она отличает группы риска (уходят 24 % в самой спокойной и 54 % в самой рискованной), но не отдельных игроков.
-- Небольшие всплески на кривой удержания заложены в генераторе данных и ничего не значат для игры.
-- CAC одинаков весь период. В жизни он растёт вместе с бюджетом, поэтому увеличивать расходы лучше постепенно.
+- The churn model is weak. It separates risk groups (24% leave in the safest group and 54% in the riskiest), but not individual players.
+- Small spikes in the retention curve come from the data generator and mean nothing for the game.
+- CAC is constant over the whole period. In practice it rises with the budget, so it is better to increase spending gradually.
 
-## Автор
+## Author
 
-Валиев Бексултан, аналитик данных. Лицензия [MIT](LICENSE).
+Beksultan Valiev, data analyst. [MIT](LICENSE) license.
